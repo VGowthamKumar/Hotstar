@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JIo Hotstar - Search</title>
+    <link rel="icon" type="image/x-icon" href="./assests/icon.png">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --background_colour_hard: rgb(20, 16, 16);
+            --background_colour_medium-hard: rgb(54, 51, 51);
+            --background_colour_medium: rgb(69, 65, 65);
+            --background_colour_lite: rgb(105, 101, 101);
+        }
+
+        body {
+            width: 100%;
+            height: 100px;
+            /* display: flex; */
+            background-color: var(--background_colour_hard);
+        }
+
+        .nav {
+            /* border: 2px solid; */
+            width: 8%;
+            height: 680px;
+            display: inline-flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-content: center;
+            padding: 20px 0 0 10px;
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+            color: gray;
+        }
+
+        .logo img {
+            width: 60px;
+            height: auto;
+        }
+
+        .nav ul {
+            height: 100%;
+            padding-left: 12px;
+            list-style: none;
+        }
+
+        .nav li {
+            margin-top: 20px;
+        }
+
+        .nav i {
+            font-style: normal;
+            /* color: white; */
+        }
+
+        .nav .icons {
+            margin-top: 23px;
+            margin-left: 23px;
+            height: 30px;
+            width: 50px;
+        }
+
+        span {
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        }
+
+        .icons img {
+            height: 30px;
+            width: 30px;
+            position: relative;
+            right: 8px;
+
+        }
+
+        .icons span {
+            position: relative;
+            right: 200px;
+            opacity: 0;
+            /* display: none; */
+            transition: 1s ease-in-out;
+
+        }
+
+        .nav:hover .icons span {
+            opacity: 1;
+            position: absolute;
+            left: 55px;
+            transform: translateX(25px);
+        }
+
+        .nav:hover {
+            width: 350px;
+            box-shadow: 220px 0px 100px black inset;
+            transition: 1s ease;
+
+        }
+
+        .icons:hover {
+            text-shadow: 2px 2px 20px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .icons:hover i,
+        .icons:hover span,
+        .icons:hover a {
+            color: white !important;
+        }
+
+        .main {
+            /* background-color: rgb(255, 6, 6); */
+            width: 100%;
+            position: absolute;
+            right: 0px;
+            z-index: -1000;
+            color: white;
+        }
+
+        .cards {
+            margin-top: 80px;
+            position: relative;
+            overflow-y: visible;
+            /* bottom: 700px; */
+            background-color: var(--background_colour_hard);
+            box-shadow: 0px -120px 90px rgb(20, 16, 16);
+            /* border: 2px solid red; */
+            margin-left: 120px;
+            /* width: 1380px; */
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            /* gap: 20px; */
+        }
+
+        .cards_row {
+            display: flex;
+            justify-content: start;
+            align-items: center;
+            /* flex-direction: row; */
+            gap: 10px;
+            /* padding: 10px; */
+            /* border: 2px solid green; */
+            width: 95%;
+            height: 350px;
+            padding-left: 60px;
+            overflow-x: auto;
+            overflow-y: visible;
+            scrollbar-width: none;
+            /* z-index: 5; */
+        }
+
+        .card {
+            position: relative;
+            flex: 0 0 200px;
+            margin: 5px;
+            /* border: 2px solid yellow; */
+            width: 200px;
+            height: 79%;
+            /* overflow: visible; */
+
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background-color: var(--background_colour_hard);
+        }
+
+        .hover_card {
+            margin: 0;
+            width: 330px;
+            height: 340px;
+            opacity: 0;
+            background-color: var(--background_colour_medium-hard);
+            border-radius: 10px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: start;
+            position: absolute;
+            top: -30px;
+            left: -50px;
+            transition: 0.4s ease;
+            transition-delay: 0.6s;
+            z-index: 999;
+            border: 1px solid rgb(105, 101, 101);
+            box-shadow: 30px 0px 30px black;
+
+        }
+
+        .hover_img {
+            width: 100%;
+            height: 55%;
+            box-shadow: 0px -50px 30px rgb(54, 51, 51) inset;
+            border-radius: 10px;
+
+        }
+
+        .hover_card img {
+            object-fit: fill;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: -2;
+            border-radius: 10px;
+
+        }
+
+        .hover_content {
+            padding-top: 10px;
+            padding-left: 5px;
+            background-color: var(--background_colour_medium-hard);
+            width: 98%;
+            height: 45%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            gap: 12px;
+            border-radius: 10px;
+
+        }
+
+        .hover_content button {
+            width: 85%;
+            height: 50px;
+            border-radius: 10px;
+            border-style: none;
+            font-size: 15px;
+            background-image: url(./assests/bg-hp.avif);
+            background-size: cover;
+            color: white;
+        }
+
+        .hover_content p {
+            font-size: 12px;
+        }
+
+        .card:hover .hover_card {
+            opacity: 1;
+            /* transform: translateX(-10%) scale(1); */
+            /* z-index: 1000; */
+        }
+
+        .search_bar {
+            padding-left: 50px;
+            color: white;
+            height: 100px;
+            width: 95%;
+            border-radius: 10px;
+            border-style: none;
+            font-size: 25px;
+            background-color: rgb(69, 65, 65);
+            display: flex;
+            align-items: center;
+        }
+
+        .search_logo {
+            margin-right: 20px;
+        }
+
+        .search_box {
+            margin-top: 45px;
+            height: 100%;
+            width: 98%;
+        }
+
+        .search_bar svg {
+            color: rgb(203, 202, 202);
+        }
+
+        .search_bar input {
+            /* border: 2px solid red; */
+            color: white;
+            width: 100%;
+            height: 50px;
+            border-radius: 10px;
+            outline: none;
+            border-style: none;
+            background-color: transparent;
+            font-size: 20px;
+
+        }
+
+        /* Footer */
+        .footer {
+            padding-top: 100px;
+            width: 92%;
+            height: 200px;
+            margin-left: 120px;
+            background-color: var(--background_colour_hard);
+
+        }
+
+        .upper,
+        .lower {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .footer_content {
+            padding: 10px;
+            gap: 10px;
+        }
+
+        .footer_content h4 {
+            color: white;
+        }
+
+        .footer_content ul {
+            padding: 0;
+        }
+
+        .footer_content li,
+        p {
+            color: gray;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .footer_content li:hover,
+        .footer_content svg:hover,
+        .footer_content span:hover {
+            color: white;
+            cursor: pointer;
+        }
+
+        .lower img {
+            width: 150px;
+            height: 50px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- nav -->
+    <span>
+
+        <div class="nav">
+            <ul id="nav_bar">
+                <li class="logo">
+                    <img src="https://img.hotstar.com/image/upload/v1737554969/web-assets/prod/images/rebrand/logo.png"
+                        alt="">
+                </li><br>
+
+
+                <li class="icons home">
+                    <a href="./index.html" style="color: gray;">
+                        <i class="fa-solid fa-house-chimney">
+                            <span>Home</span>
+                        </i>
+                    </a>
+                </li>
+
+
+                <li class="icons search">
+                    <a href="./search_page.html" style="color: white;">
+                        <i class="fa-solid fa-magnifying-glass">
+                            <span>Search</span>
+                        </i>
+                    </a>
+                </li>
+
+
+                <li class="icons TV">
+                    <a href="./TV_page.html" style="color: gray;">
+                        <i class="fa-solid fa-tv">
+                            <span>TV</span>
+                        </i>
+                    </a>
+                </li>
+
+
+                <li class="icons movie">
+                    <a href="./movies.html" style="color: gray;">
+                        <i class="fa-solid fa-film">
+                            <span>Movie</span>
+                        </i>
+                    </a>
+                </li>
+
+
+                <li class="icons sports">
+                    <a href="./sports.html" style="color: gray;">
+                        <i class="fa-solid fa-person-running">
+                            <span>Sports</span>
+                        </i>
+                    </a>
+                </li>
+
+
+                <li class="icons sparks"><i class="fa-solid fa-video"><span>Sparks</span></i></li>
+
+
+                <li class="icons categories">
+                    <a href="./categories.html" style="color: gray;">
+                        <i class="fa-solid fa-cubes">
+                            <span>categories</span>
+                        </i>
+                    </a>
+                </li>
+
+
+                <li class="icons my_space">
+                    <a href="./profile_page.html" style="color: gray;">
+                        <i><img src="https://img1.hotstarext.com/image/upload/w_200,h_200,c_fill/v2/feature/profile/38_jv.png"
+                                alt=""></i>
+                        <span>MySpace</span>
+                    </a>
+
+                </li>
+            </ul>
+        </div>
+        </div>
+    </span>
+    <!-- cards -->
+    <div class="cards">
+        <div class="search_bar">
+            <div class="search_logo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" fill="currentColor" class="bi bi-search"
+                    viewBox="0 0 16 16">
+                    <path
+                        d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+                </svg>
+            </div>
+            <div class="search_box">
+                <input type="text" placeholder="Movies, Shows & More">
+            </div>
+        </div>
+        <div class="cards_row cards_row1">
+            <span class="card">
+                <img src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_384/sources/r1/cms/prod/5033/1775294465033-v"
+                    alt="">
+
+                <div class="hover_card">
+                    <div class="hover_img">
+                        <img
+                            src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_1920/sources/r1/cms/prod/2885/1775294582885-i">
+                    </div>
+
+                    <div class="hover_content">
+                        <button>▶ Watch Now</button>
+                        <h4>2026 • Action • Telugu • Reality</h4>
+                        <p>Your favourite comic cookery contest is back ! <br>
+                            Get set
+                            for high dose of entertainment.</p>
+
+                    </div>
+                </div>
+            </span>
+            <span class="card">
+                <img src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_384/sources/r1/cms/prod/9263/1773755169263-v"
+                    alt="">
+                <div class="hover_card">
+                    <div class="hover_img">
+                        <img
+                            src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_384/sources/r1/cms/prod/7723/1773511297723-i">
+                    </div>
+
+                    <div class="hover_content">
+                        <button>▶ Watch Now</button>
+                        <h4>2026 • Action • Telugu • Reality</h4>
+                        <p>Your favourite comic cookery contest is back ! <br>
+                            Get set
+                            for high dose of entertainment.</p>
+
+                    </div>
+                </div>
+            </span>
+            <span class="card">
+                <img src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_384/sources/r1/cms/prod/4606/1774194894606-v"
+                    alt="">
+                <div class="hover_card">
+                    <div class="hover_img">
+                        <img
+                            src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_384/sources/r1/cms/prod/6793/1774194966793-i">
+                    </div>
+
+                    <div class="hover_content">
+                        <button>▶ Watch Now</button>
+                        <h4>2026 • Action • Telugu • Reality</h4>
+                        <p>Your favourite comic cookery contest is back ! <br>
+                            Get set
+                            for high dose of entertainment.</p>
+
+                    </div>
+                </div>
+            </span>
+            <span class="card">
+                <img src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_384/sources/r1/cms/prod/1064/1711448551064-v"
+                    alt="">
+                <div class="hover_card">
+                    <div class="hover_img">
+                        <img
+                            src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_384/sources/r1/cms/prod/5347/1710554605347-i">
+                    </div>
+
+                    <div class="hover_content">
+                        <button>▶ Watch Now</button>
+                        <h4>2026 • Action • Telugu • Reality</h4>
+                        <p>Your favourite comic cookery contest is back ! <br>
+                            Get set
+                            for high dose of entertainment.</p>
+
+                    </div>
+                </div>
+            </span>
+            <span class="card">
+                <img src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_384/sources/r1/cms/prod/6731/1772594456731-v"
+                    alt="">
+                <div class="hover_card">
+                    <div class="hover_img">
+                        <img
+                            src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_1920/sources/r1/cms/prod/2885/1775294582885-i">
+                    </div>
+
+                    <div class="hover_content">
+                        <button>▶ Watch Now</button>
+                        <h4>2026 • Action • Telugu • Reality</h4>
+                        <p>Your favourite comic cookery contest is back ! <br>
+                            Get set
+                            for high dose of entertainment.</p>
+
+                    </div>
+                </div>
+            </span>
+             <span class="card">
+                <img src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_384/sources/r1/cms/prod/6731/1772594456731-v"
+                    alt="">
+                <div class="hover_card">
+                    <div class="hover_img">
+                        <img
+                            src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_1920/sources/r1/cms/prod/2885/1775294582885-i">
+                    </div>
+
+                    <div class="hover_content">
+                        <button>▶ Watch Now</button>
+                        <h4>2026 • Action • Telugu • Reality</h4>
+                        <p>Your favourite comic cookery contest is back ! <br>
+                            Get set
+                            for high dose of entertainment.</p>
+
+                    </div>
+                </div>
+            </span>
+
+        </div>
+        <div class="cards_row cards_row2">
+            <span class="card">
+                <img src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_384/sources/r1/cms/prod/5033/1775294465033-v"
+                    alt="">
+
+                <div class="hover_card">
+                    <div class="hover_img">
+                        <img
+                            src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_1920/sources/r1/cms/prod/2885/1775294582885-i">
+                    </div>
+
+                    <div class="hover_content">
+                        <button>▶ Watch Now</button>
+                        <h4>2026 • Action • Telugu • Reality</h4>
+                        <p>Your favourite comic cookery contest is back ! <br>
+                            Get set
+                            for high dose of entertainment.</p>
+
+                    </div>
+                </div>
+            </span>
+            <span class="card">
+                <img src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_384/sources/r1/cms/prod/9263/1773755169263-v"
+                    alt="">
+                <div class="hover_card">
+                    <div class="hover_img">
+                        <img
+                            src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_384/sources/r1/cms/prod/7723/1773511297723-i">
+                    </div>
+
+                    <div class="hover_content">
+                        <button>▶ Watch Now</button>
+                        <h4>2026 • Action • Telugu • Reality</h4>
+                        <p>Your favourite comic cookery contest is back ! <br>
+                            Get set
+                            for high dose of entertainment.</p>
+
+                    </div>
+                </div>
+            </span>
+            <span class="card">
+                <img src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_384/sources/r1/cms/prod/4606/1774194894606-v"
+                    alt="">
+                <div class="hover_card">
+                    <div class="hover_img">
+                        <img
+                            src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_384/sources/r1/cms/prod/6793/1774194966793-i">
+                    </div>
+
+                    <div class="hover_content">
+                        <button>▶ Watch Now</button>
+                        <h4>2026 • Action • Telugu • Reality</h4>
+                        <p>Your favourite comic cookery contest is back ! <br>
+                            Get set
+                            for high dose of entertainment.</p>
+
+                    </div>
+                </div>
+            </span>
+            <span class="card">
+                <img src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_384/sources/r1/cms/prod/1064/1711448551064-v"
+                    alt="">
+                <div class="hover_card">
+                    <div class="hover_img">
+                        <img
+                            src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_384/sources/r1/cms/prod/5347/1710554605347-i">
+                    </div>
+
+                    <div class="hover_content">
+                        <button>▶ Watch Now</button>
+                        <h4>2026 • Action • Telugu • Reality</h4>
+                        <p>Your favourite comic cookery contest is back ! <br>
+                            Get set
+                            for high dose of entertainment.</p>
+
+                    </div>
+                </div>
+            </span>
+            <span class="card">
+                <img src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_384/sources/r1/cms/prod/6731/1772594456731-v"
+                    alt="">
+                <div class="hover_card">
+                    <div class="hover_img">
+                        <img
+                            src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_1920/sources/r1/cms/prod/2885/1775294582885-i">
+                    </div>
+
+                    <div class="hover_content">
+                        <button>▶ Watch Now</button>
+                        <h4>2026 • Action • Telugu • Reality</h4>
+                        <p>Your favourite comic cookery contest is back ! <br>
+                            Get set
+                            for high dose of entertainment.</p>
+
+                    </div>
+                </div>
+            </span>
+             <span class="card">
+                <img src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_384/sources/r1/cms/prod/6731/1772594456731-v"
+                    alt="">
+                <div class="hover_card">
+                    <div class="hover_img">
+                        <img
+                            src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_1920/sources/r1/cms/prod/2885/1775294582885-i">
+                    </div>
+
+                    <div class="hover_content">
+                        <button>▶ Watch Now</button>
+                        <h4>2026 • Action • Telugu • Reality</h4>
+                        <p>Your favourite comic cookery contest is back ! <br>
+                            Get set
+                            for high dose of entertainment.</p>
+
+                    </div>
+                </div>
+            </span>
+
+        </div>
+        <div class="cards_row cards_row3">
+            <span class="card">
+                <img src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_384/sources/r1/cms/prod/5033/1775294465033-v"
+                    alt="">
+
+                <div class="hover_card">
+                    <div class="hover_img">
+                        <img
+                            src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_1920/sources/r1/cms/prod/2885/1775294582885-i">
+                    </div>
+
+                    <div class="hover_content">
+                        <button>▶ Watch Now</button>
+                        <h4>2026 • Action • Telugu • Reality</h4>
+                        <p>Your favourite comic cookery contest is back ! <br>
+                            Get set
+                            for high dose of entertainment.</p>
+
+                    </div>
+                </div>
+            </span>
+            <span class="card">
+                <img src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_384/sources/r1/cms/prod/9263/1773755169263-v"
+                    alt="">
+                <div class="hover_card">
+                    <div class="hover_img">
+                        <img
+                            src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_384/sources/r1/cms/prod/7723/1773511297723-i">
+                    </div>
+
+                    <div class="hover_content">
+                        <button>▶ Watch Now</button>
+                        <h4>2026 • Action • Telugu • Reality</h4>
+                        <p>Your favourite comic cookery contest is back ! <br>
+                            Get set
+                            for high dose of entertainment.</p>
+
+                    </div>
+                </div>
+            </span>
+            
+
+        </div>
+    </div>
+    <!-- footer -->
+    <div class="footer">
+        <!-- footer -->
+        <div class="upper">
+            <div class="footer_content company">
+                <h4>Company</h4><br>
+                <ul>
+                    <li>About Us</li>
+                    <li>Careers</li>
+                </ul>
+            </div>
+            <div class="footer_content website">
+                <h4>View Website in</h4><br>
+                <ul>
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-check2" viewBox="0 0 16 16">
+                            <path
+                                d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0" />
+                        </svg> English
+                    </li>
+                </ul>
+            </div>
+            <div class="footer_content help">
+                <h4>Need Help ?</h4><br>
+                <ul>
+                    <li>Visit Help Center</li>
+                    <li>Share Feedback</li>
+                </ul>
+            </div>
+            <div class="footer_content contact">
+                <h4>Contact With Us</h4><br>
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="gray" class="bi bi-facebook"
+                    viewBox="0 0 16 16">
+                    <path
+                        d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951" />
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="gray" class="bi bi-twitter-x"
+                    viewBox="0 0 16 16">
+                    <path
+                        d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z" />
+                </svg>
+            </div>
+        </div><br>
+        <div class="lower">
+
+            <div class="footer_content">
+                <p>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="gray" class="bi bi-c-circle"
+                        viewBox="0 0 16 16">
+                        <path
+                            d="M1 8a7 7 0 1 0 14 0A7 7 0 0 0 1 8m15 0A8 8 0 1 1 0 8a8 8 0 0 1 16 0M8.146 4.992c-1.212 0-1.927.92-1.927 2.502v1.06c0 1.571.703 2.462 1.927 2.462.979 0 1.641-.586 1.729-1.418h1.295v.093c-.1 1.448-1.354 2.467-3.03 2.467-2.091 0-3.269-1.336-3.269-3.603V7.482c0-2.261 1.201-3.638 3.27-3.638 1.681 0 2.935 1.054 3.029 2.572v.088H9.875c-.088-.879-.768-1.512-1.729-1.512" />
+                    </svg> 2026 STAR.All Rights Reserved. <br>
+                    <span> Terms Of Use</span> &ensp;
+                    <span>Privacy Policy</span> &ensp;
+                    <span> FAQ</span>
+                </p>
+            </div>
+            <div>
+                <a href=""><img
+                        src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_256/v1661346101/google-playstore"
+                        alt=""></a>
+                <a href=""><img src="https://img10.hotstar.com/image/upload/f_auto,q_90,w_256/v1661346071/ios-appstore"
+                        alt=""></a>
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>
